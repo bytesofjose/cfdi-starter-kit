@@ -1,0 +1,13 @@
+target/
+*.class
+*.jar
+node_modules/
+dist/
+build/
+.env
+*.log
+.idea/
+.vscode/
+*.iml
+.DS_Store
+postgres-data/
