@@ -15,7 +15,7 @@ public abstract class PacProviderContractTest {
     protected abstract PacProvider provider();
 
     @Test
-    @DisplayName("AC1: stamp returns Timbre with UUID + SAT seal")
+    @DisplayName("AC1: stamp devuelve un Timbre con UUID y sello SAT")
     void stampReturnsTimbreWithUuidAndSatSeal() {
         SealedCfdi xml = SealedCfdi.parse("<cfdi:Comprobante></cfdi:Comprobante>").orElseThrow();
 
@@ -28,7 +28,7 @@ public abstract class PacProviderContractTest {
     }
 
     @Test
-    @DisplayName("AC1: stamp failure is a typed error, never a raw throw")
+    @DisplayName("AC1: el fallo de stamp es un error tipado, nunca una excepción cruda")
     void stampFailureIsTypedError() {
         SealedCfdi xml = SealedCfdi.parse("<reject></reject>").orElseThrow();
 
@@ -41,7 +41,7 @@ public abstract class PacProviderContractTest {
     }
 
     @Test
-    @DisplayName("AC2: verify of an unknown UUID returns not-found, never a raw throw")
+    @DisplayName("AC2: verify de un uuid desconocido devuelve not-found, nunca una excepción cruda")
     void verifyUnknownUuidReturnsNotFound() {
         CfdiUuid uuid = CfdiUuid.parse("11111111-1111-1111-1111-111111111111").orElseThrow();
 
@@ -55,7 +55,7 @@ public abstract class PacProviderContractTest {
     }
 
     @Test
-    @DisplayName("AC2: verify of a known UUID returns its estado")
+    @DisplayName("AC2: verify de un uuid conocido devuelve su estado")
     void verifyKnownUuidReturnsEstado() {
         CfdiUuid uuid = CfdiUuid.parse("00000000-0000-0000-0000-000000000001").orElseThrow();
 
@@ -67,7 +67,7 @@ public abstract class PacProviderContractTest {
     }
 
     @Test
-    @DisplayName("AC3: cancel rejected by SAT yields a typed rejection verdict")
+    @DisplayName("AC3: cancel rechazado por SAT devuelve un veredicto de rechazo tipado")
     void cancelRejectedYieldsTypedVerdict() {
         CfdiUuid uuid = CfdiUuid.parse("00000000-0000-0000-0000-000000000001").orElseThrow();
         CancelMotivo motivo = CancelMotivo.parse("99").orElseThrow();
@@ -81,7 +81,7 @@ public abstract class PacProviderContractTest {
     }
 
     @Test
-    @DisplayName("AC3: cancel accepted yields cancelado verdict")
+    @DisplayName("AC3: cancel aceptado devuelve el veredicto cancelado")
     void cancelAcceptedYieldsCancelado() {
         CfdiUuid uuid = CfdiUuid.parse("00000000-0000-0000-0000-000000000001").orElseThrow();
         CancelMotivo motivo = CancelMotivo.parse("02").orElseThrow();

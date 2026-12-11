@@ -13,7 +13,7 @@ public sealed interface PacResult<T> {
             case Ok<T> ok -> ok.value();
             case Err<T> err ->
                     throw new IllegalStateException(
-                            err.error().code() + ": " + err.error().message());
+                            "[" + err.error().code() + "] " + err.error().message());
         };
     }
 }

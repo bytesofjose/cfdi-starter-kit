@@ -11,7 +11,7 @@ public final class SealedCfdi {
     public static PacResult<SealedCfdi> parse(String raw) {
         if (raw == null || raw.isBlank() || !raw.contains("<")) {
             return new PacResult.Err<>(
-                    new PacError(PacError.Code.VALIDATION, "sealed CFDI must be non-blank XML"));
+                    new PacError(PacError.Code.VALIDATION, "el CFDI sellado debe ser XML no vacío"));
         }
         return new PacResult.Ok<>(new SealedCfdi(raw));
     }

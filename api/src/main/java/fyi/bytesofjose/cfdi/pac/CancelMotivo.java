@@ -15,9 +15,9 @@ public final class CancelMotivo {
             return new PacResult.Err<>(
                     new PacError(
                             PacError.Code.VALIDATION,
-                            "cancel motivo must be a "
+                            "el motivo de cancelación debe ser un código Anexo 20 de "
                                     + ANEXO20_CODE_LENGTH
-                                    + "-digit Anexo 20 code"));
+                                    + " dígitos"));
         }
         return new PacResult.Ok<>(new CancelMotivo(raw));
     }

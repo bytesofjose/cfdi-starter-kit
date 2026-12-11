@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 class ValueObjectTest {
 
     @Test
-    @DisplayName("SealedCfdi rejects null, blank and non-XML content with VALIDATION")
+    @DisplayName("SealedCfdi rechaza null, vacío y contenido que no es XML con VALIDATION")
     void sealedCfdiRejectsBadInput() {
         assertValidation(SealedCfdi.parse(null));
         assertValidation(SealedCfdi.parse("   "));
@@ -16,7 +16,7 @@ class ValueObjectTest {
     }
 
     @Test
-    @DisplayName("SealedCfdi accepts XML-looking content")
+    @DisplayName("SealedCfdi acepta contenido con forma de XML")
     void sealedCfdiAcceptsXml() {
         PacResult<SealedCfdi> result = SealedCfdi.parse("<cfdi:Comprobante/>");
         assertThat(result).isInstanceOf(PacResult.Ok.class);
@@ -25,7 +25,7 @@ class ValueObjectTest {
     }
 
     @Test
-    @DisplayName("CfdiUuid rejects malformed values with VALIDATION")
+    @DisplayName("CfdiUuid rechaza valores mal formados con VALIDATION")
     void cfdiUuidRejectsMalformed() {
         assertValidation(CfdiUuid.parse(null));
         assertValidation(CfdiUuid.parse("not-a-uuid"));
@@ -33,7 +33,7 @@ class ValueObjectTest {
     }
 
     @Test
-    @DisplayName("CfdiUuid accepts a canonical UUID")
+    @DisplayName("CfdiUuid acepta un UUID canónico")
     void cfdiUuidAcceptsCanonical() {
         PacResult<CfdiUuid> result =
                 CfdiUuid.parse("00000000-0000-0000-0000-000000000001");
@@ -43,7 +43,7 @@ class ValueObjectTest {
     }
 
     @Test
-    @DisplayName("CancelMotivo rejects anything outside a 2-digit Anexo 20 code")
+    @DisplayName("CancelMotivo rechaza todo lo que no sea un código Anexo 20 de 2 dígitos")
     void cancelMotivoRejectsBadCode() {
         assertValidation(CancelMotivo.parse(null));
         assertValidation(CancelMotivo.parse(""));
@@ -53,7 +53,7 @@ class ValueObjectTest {
     }
 
     @Test
-    @DisplayName("CancelMotivo accepts a 2-digit Anexo 20 code")
+    @DisplayName("CancelMotivo acepta un código Anexo 20 de 2 dígitos")
     void cancelMotivoAcceptsTwoDigits() {
         PacResult<CancelMotivo> result = CancelMotivo.parse("02");
         assertThat(result).isInstanceOf(PacResult.Ok.class);
@@ -62,7 +62,7 @@ class ValueObjectTest {
     }
 
     @Test
-    @DisplayName("Error taxonomy carries every mandated code")
+    @DisplayName("La taxonomía de errores contiene todos los códigos requeridos")
     void taxonomyCarriesMandatedCodes() {
         assertThat(PacError.Code.values())
                 .containsExactly(

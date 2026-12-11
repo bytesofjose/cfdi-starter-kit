@@ -13,13 +13,13 @@ public final class CfdiUuid {
     public static PacResult<CfdiUuid> parse(String raw) {
         if (raw == null || raw.isBlank()) {
             return new PacResult.Err<>(
-                    new PacError(PacError.Code.VALIDATION, "CFDI uuid must not be blank"));
+                    new PacError(PacError.Code.VALIDATION, "el uuid del CFDI no puede estar vacío"));
         }
         try {
             UUID.fromString(raw);
         } catch (IllegalArgumentException ex) {
             return new PacResult.Err<>(
-                    new PacError(PacError.Code.VALIDATION, "CFDI uuid is not a valid UUID"));
+                    new PacError(PacError.Code.VALIDATION, "el uuid del CFDI no es un UUID válido"));
         }
         return new PacResult.Ok<>(new CfdiUuid(raw));
     }

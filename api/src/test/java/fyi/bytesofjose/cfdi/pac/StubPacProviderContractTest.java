@@ -2,7 +2,7 @@ package fyi.bytesofjose.cfdi.pac;
 
 import org.junit.jupiter.api.DisplayName;
 
-@DisplayName("Contract satisfied by the in-process stub adapter")
+@DisplayName("Contrato satisfecho por el stub adaptador en memoria")
 class StubPacProviderContractTest extends PacProviderContractTest {
 
     @Override

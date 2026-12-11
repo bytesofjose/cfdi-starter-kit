@@ -22,7 +22,7 @@ public class StubPacProvider implements PacProvider {
     public PacResult<Timbre> stamp(SealedCfdi sealedXml) {
         if (sealedXml.xml().contains("reject")) {
             return new PacResult.Err<>(
-                    new PacError(PacError.Code.DUPLICATE, "PAC rejected the CFDI"));
+                    new PacError(PacError.Code.DUPLICATE, "el PAC rechazó el CFDI"));
         }
         return new PacResult.Ok<>(
                 new Timbre(STAMPED_UUID, "sat-seal", Instant.parse("2026-12-11T00:00:00Z"), "3000"));
@@ -33,7 +33,7 @@ public class StubPacProvider implements PacProvider {
         VerifyEstado estado = known.get(uuid.value());
         if (estado == null) {
             return new PacResult.Err<>(
-                    new PacError(PacError.Code.NOT_FOUND, "unknown CFDI uuid"));
+                    new PacError(PacError.Code.NOT_FOUND, "uuid de CFDI desconocido"));
         }
         return new PacResult.Ok<>(estado);
     }
@@ -42,7 +42,7 @@ public class StubPacProvider implements PacProvider {
     public PacResult<CancelOutcome> cancel(CfdiUuid uuid, CancelMotivo motivo) {
         if (!known.containsKey(uuid.value())) {
             return new PacResult.Err<>(
-                    new PacError(PacError.Code.NOT_FOUND, "unknown CFDI uuid"));
+                    new PacError(PacError.Code.NOT_FOUND, "uuid de CFDI desconocido"));
         }
         if (motivo.code().equals("99")) {
             return new PacResult.Ok<>(new CancelOutcome(CancelEstado.RECHAZADO, motivo.code()));
