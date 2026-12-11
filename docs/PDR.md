@@ -1,32 +1,32 @@
-# PDR — cfdi-starter-kit (proposal v0.1, 2026-12-09)
+# PDR — cfdi-starter-kit (propuesta v0.1, 2026-12-09)
 
-Type: proposal, no code yet. Target: `bytesofjose/cfdi-starter-kit`, public, empty (created 2026-12-09, nothing pushed).
+Tipo: propuesta, sin código todavía. Destino: `bytesofjose/cfdi-starter-kit`, público, vacío (creado 2026-12-09, sin nada subido).
 
-## Decision
+## Decisión
 
-Build mock-first in three slices, then publish:
+Construir simulado-primero en tres rebanadas, luego publicar:
 
-1. **Skeleton** (FR-1 + FR-5 + FR-6): `PacProvider` interface + DTOs + mock PAC + Postgres folios + CI + compose shell.
-2. **Flows** (FR-2 + FR-3 + FR-4): stamp / verify / cancel against the mock, tests ≥ 80%.
-3. **Demo + publish** (FR-7 + FR-8): React demo, quickstart, push main, tag v0.1.0, fresh-clone proof, GH board live.
+1. **Esqueleto** (FR-1 + FR-5 + FR-6): interfaz `PacProvider` + DTOs + PAC simulado + folios en Postgres + CI + caparazón de compose.
+2. **Flujos** (FR-2 + FR-3 + FR-4): stamp / verify / cancel contra el simulado, tests ≥ 80%.
+3. **Demo + publicación** (FR-7 + FR-8): demo React, inicio rápido, subir main, etiquetar v0.1.0, prueba de clone limpio, tablero de GH vivo.
 
-## Alternatives considered
+## Alternativas consideradas
 
-- **Real-PAC-first**: rejected. Needs PAC credentials nobody holds yet; blocks the dev loop and pollutes the repo with secrets risk.
-- **Demo-first**: rejected. UI without the provider contract hardens the wrong seams.
+- **PAC real primero**: rechazado. Necesita credenciales de PAC que nadie tiene todavía; bloquea el ciclo de desarrollo y contamina el repo con riesgo de secretos.
+- **Demo primero**: rechazado. Una UI sin el contrato del proveedor consolida las costuras equivocadas.
 
-## Gates (publish)
+## Puertas (publicación)
 
-Gitleaks clean, LICENSE MIT, README quickstart, `.env.example`, no secrets, `mvn verify` green, fresh-clone proof, GH Projects board from SRS use cases (8 issues, table + kanban views).
+Gitleaks limpio, LICENSE MIT, inicio rápido en README, `.env.example`, sin secretos, `mvn verify` en verde, prueba de clone limpio, tablero de GH Projects desde los casos de uso del SRS (8 issues, vistas tabla + kanban).
 
-## Risks
+## Riesgos
 
-- **SAT / Anexo 20 drift**: mitigate by pinning versioned DTOs behind `PacProvider`; adapter absorbs rule changes, flows stay stable.
-- **Scope creep (complementos, multi-PAC, SaaS)**: mitigate by keeping them in Vault BACKLOG only, never in v0.1.0 issues.
-- **Naming**: repo `cfdi-starter-kit` wins for code and board; Vault/case `cfdi-mx-starter` kept as alias. Confirmed by Joe 2026-12-09.
+- **Deriva SAT / Anexo 20**: se mitiga fijando DTOs versionados detrás de `PacProvider`; el adaptador absorbe los cambios de reglas, los flujos quedan estables.
+- **Crecimiento de alcance (complementos, multi-PAC, SaaS)**: se mantiene solo en el BACKLOG de Vault, nunca en issues de v0.1.0.
+- **Deriva de nombre**: Vault y case dicen `cfdi-mx-starter`, el repo de GH es `cfdi-starter-kit`. Decisión: el nombre del repo manda para código y tablero; el case conserva una línea de alias. Confirmado por Joe 2026-12-09.
 
-## Roadmap
+## Hoja de ruta
 
-- Sprint 1: skeleton proof (interface, mock, folios, CI green, compose up).
-- Sprint 2: flows + tests (stamp/verify/cancel on mock, 80%).
-- Sprint 3: demo + publish (push + tag v0.1.0 need explicit go per external-server rule; repo created 2026-12-09).
+- Sprint 1: prueba de esqueleto (interfaz, simulado, folios, CI verde, compose up).
+- Sprint 2: flujos + tests (stamp/verify/cancel sobre el simulado, 80%).
+- Sprint 3: demo + publicación (subida + etiqueta v0.1.0 requieren go explícito por la regla de servidor externo; repo creado 2026-12-09).
