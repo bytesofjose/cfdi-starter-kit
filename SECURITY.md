@@ -1,5 +1,5 @@
-# Security
+# Seguridad
 
-Do not open public issues for vulnerabilities. Contact the maintainer privately.
+No abras issues públicos para vulnerabilidades. Contacta al mantenedor de forma privada.
 
-Never commit PAC credentials, CSD certificates, private keys, or production folios. The mock PAC exists so development never needs real secrets.
+Nunca subas credenciales PAC, certificados CSD, llaves privadas ni folios de producción. El PAC simulado existe para que el desarrollo nunca necesite secretos reales.

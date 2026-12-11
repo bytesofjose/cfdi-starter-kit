@@ -1,4 +1,4 @@
-# Code of Conduct
+# Código de conducta
 
-Be direct and respectful. Review code, not people. No harassment, no spam, no secret-dumping.
-Maintainers may remove content or ban contributors that break this.
+Sé directo y respetuoso. Se revisa código, no personas. Sin acoso, sin spam, sin volcado de secretos.
+Los mantenedores pueden eliminar contenido o banear colaboradores que rompan esto.

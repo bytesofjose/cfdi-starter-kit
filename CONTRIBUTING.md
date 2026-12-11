@@ -1,9 +1,9 @@
-# Contributing
+# Contribuir
 
-Issues live on the project board (table + kanban). One issue per change, small PRs.
+Los issues viven en el tablero del proyecto (tabla + kanban). Un issue por cambio, PRs pequeños.
 
-Required per PR: `gitleaks` clean, tests green, no secrets, docs updated when scope changes.
+Requisito por PR: `gitleaks` limpio, tests en verde, sin secretos, docs actualizados cuando cambia el alcance.
 
-Language: source code and docs in English; every user-facing message (stdout, logs shown to users, GUI text, error messages) in Spanish.
+Idioma: código fuente y docs en inglés; todo mensaje visible al usuario (stdout, logs que ve el usuario, texto de GUI, mensajes de error) en español.
 
-Local hooks: `git config core.hooksPath .githooks`.
+Hooks locales: `git config core.hooksPath .githooks`.
