@@ -1,0 +1,23 @@
+# Flujo de timbrado (FR-2)
+
+El flujo convierte una venta en un CFDI 4.0 timbrado contra el PAC simulado y guarda el folio. Vive en `api/src/main/java/fyi/bytesofjose/cfdi/stamp/`.
+
+## Orden del flujo
+
+1. **Validar RFCs** — emisor y receptor contra el formato Anexo 20 (`Rfc.parse`); formato inválido devuelve error tipado `VALIDATION`.
+2. **Validar receptor** — el RFC del receptor debe existir en el catálogo (`ReceptorCatalog`); si no, `VALIDATION` y nunca se llama al PAC.
+3. **Validar venta** — total mayor que cero, fecha de emisión y concepto presentes, y emisión dentro de las 72 horas previas al timbrado.
+4. **Construir XML** — `CfdiXmlBuilder` genera el Comprobante 4.0 con emisor, receptor y un concepto, escapando el texto del usuario.
+5. **Sellar con CSD** — `MockCsdSealer` revisa la vigencia del certificado **antes** de llamar al PAC: vencido o aún no vigente devuelve `VALIDATION`. El sello simulado es un resumen determinista, no una firma criptográfica SAT real.
+6. **Timbrar** — `MockPacProvider` deriva el UUID de forma determinista del XML sellado, guarda el timbre y rechaza un segundo timbrado del mismo XML con `DUPLICATE`.
+7. **Guardar el folio** — `FolioStore` persiste UUID, RFCs, total, estado `TIMBRADO`, XML sellado y fecha; un UUID repetido devuelve `DUPLICATE` y no crea una segunda fila.
+
+## Costuras para los siguientes issues
+
+- FR-5 (PAC simulado) reemplaza o envuelve `MockPacProvider`: UUIDs deterministas ya salen del contenido; las banderas de fallo se agregan ahí.
+- FR-6 (almacén Postgres) reemplaza `InMemoryFolioStore` y `InMemoryReceptorCatalog` sin tocar el flujo: misma interfaz, otra implementación.
+- Un adaptador PAC real implementa `PacProvider` y un sellador real implementa `CsdSealer`; el servicio no cambia.
+
+## Errores
+
+Todo fallo de negocio regresa como `PacResult.Err` con `PacError.Code` tipado (`VALIDATION`, `DUPLICATE`), nunca como excepción cruda. Los mensajes visibles para el usuario van en español; el código va en inglés.
