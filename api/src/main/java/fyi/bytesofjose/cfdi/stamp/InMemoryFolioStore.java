@@ -22,6 +22,16 @@ public class InMemoryFolioStore implements FolioStore {
     }
 
     @Override
+    public synchronized PacResult<Folio> update(Folio folio) {
+        if (!folios.containsKey(folio.uuid().value())) {
+            return new PacResult.Err<>(
+                    new PacError(PacError.Code.NOT_FOUND, "el folio no existe para este UUID"));
+        }
+        folios.put(folio.uuid().value(), folio);
+        return new PacResult.Ok<>(folio);
+    }
+
+    @Override
     public synchronized Optional<Folio> findByUuid(CfdiUuid uuid) {
         return Optional.ofNullable(folios.get(uuid.value()));
     }
