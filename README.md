@@ -17,7 +17,7 @@ Demo: http://localhost:3000 — llena emisor/receptor/artículos, timbra con el 
 
 - `api/` — Spring Boot: interfaz `PacProvider`, flujos stamp/verify/cancel, almacén de folios (llega en Sprint 1–2).
 - `demo/` — formulario React contra el simulado (llega en Sprint 3).
-- `docs/` — SRS + PDR (fuente de verdad del alcance) y `docs/flujo-timbrado.md` (FR-2).
+- `docs/` — SRS + PDR (fuente de verdad del alcance) y `docs/flujo-timbrado.md` (FR-2) y `docs/flujo-verificacion.md` (FR-3).
 - `db/` — migraciones Flyway bajo `api/` cuando llegue.
 
 ## Puertas de calidad
