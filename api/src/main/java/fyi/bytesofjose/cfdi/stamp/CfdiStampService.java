@@ -83,7 +83,7 @@ public class CfdiStampService {
         CfdiUuid uuid = ((PacResult.Ok<CfdiUuid>) uuidResult).value();
 
         Folio folio = new Folio(
-                uuid, emisor, receptor, request.total(), FolioEstado.TIMBRADO, sealed.xml(), now);
+                uuid, emisor, receptor, request.total(), FolioEstado.TIMBRADO, sealed.xml(), now, null, null);
         return folioStore.save(folio);
     }
 

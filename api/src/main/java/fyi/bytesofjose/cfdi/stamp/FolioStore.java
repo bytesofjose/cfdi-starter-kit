@@ -8,6 +8,8 @@ public interface FolioStore {
 
     PacResult<Folio> save(Folio folio);
 
+    PacResult<Folio> update(Folio folio);
+
     Optional<Folio> findByUuid(CfdiUuid uuid);
 
     int count();

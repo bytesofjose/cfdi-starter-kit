@@ -1,5 +1,6 @@
 package fyi.bytesofjose.cfdi.stamp;
 
 public enum FolioEstado {
-    TIMBRADO
+    TIMBRADO,
+    CANCELADO
 }

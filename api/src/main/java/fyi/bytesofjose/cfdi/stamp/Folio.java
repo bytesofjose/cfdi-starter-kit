@@ -11,5 +11,7 @@ public record Folio(
         BigDecimal total,
         FolioEstado estado,
         String xml,
-        Instant creadoEn) {
+        Instant creadoEn,
+        String motivoCancelacion,
+        String motivoRechazo) {
 }
