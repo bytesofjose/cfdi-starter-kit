@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/cfdi}
+    username: ${DB_USER:cfdi}
+    password: ${DB_PASSWORD:cfdi}
