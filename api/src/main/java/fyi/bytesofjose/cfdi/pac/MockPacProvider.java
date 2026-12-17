@@ -12,14 +12,40 @@ import java.util.UUID;
 
 public class MockPacProvider implements PacProvider {
 
+    private final MockPacConfig config;
     private final Map<String, Timbre> stampedByXml = new HashMap<>();
     private final Map<String, VerifyEstado> estadoByUuid = new HashMap<>();
 
+    public MockPacProvider() {
+        this(MockPacConfig.defaults());
+    }
+
+    public MockPacProvider(MockPacConfig config) {
+        this.config = config;
+    }
+
     @Override
     public synchronized PacResult<Timbre> stamp(SealedCfdi sealedXml) {
-        if (stampedByXml.containsKey(sealedXml.xml())) {
+        if (config.timeoutFailure()) {
+            try {
+                Thread.sleep(config.simulatedLatency().toMillis());
+            } catch (InterruptedException ex) {
+                Thread.currentThread().interrupt();
+            }
+            return new PacResult.Err<>(
+                    new PacError(PacError.Code.TIMEOUT, "el PAC no respondió a tiempo"));
+        }
+        if (config.expiredCsdFailure()) {
+            return new PacResult.Err<>(
+                    new PacError(PacError.Code.VALIDATION, "el certificado CSD está vencido"));
+        }
+        if (config.duplicateFailure()) {
             return new PacResult.Err<>(
                     new PacError(PacError.Code.DUPLICATE, "el CFDI ya fue timbrado"));
+        }
+        Timbre existing = stampedByXml.get(sealedXml.xml());
+        if (existing != null) {
+            return new PacResult.Ok<>(existing);
         }
         String uuid = UUID.nameUUIDFromBytes(sealedXml.xml().getBytes(StandardCharsets.UTF_8)).toString();
         Timbre timbre = new Timbre(uuid, "sat-seal-mock", Instant.now(), "3000");
