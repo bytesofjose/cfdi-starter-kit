@@ -21,7 +21,7 @@ Evidencia de la prueba de arranque en frío (clon limpio, build + up, stamp roun
 
 - `api/` — Spring Boot: interfaz `PacProvider`, API HTTP (stamp/verify/cancel), almacén de folios en Postgres (`JdbcFolioStore` + migración Flyway `V1__folios.sql`).
 - `demo/` — formulario React contra el simulado, servido por nginx que proxifica `/api/` hacia la API.
-- `docs/` — SRS + PDR (fuente de verdad del alcance) y `docs/flujo-timbrado.md` (FR-2), `docs/flujo-verificacion.md` (FR-3), `docs/flujo-cancelacion.md` (FR-4), `docs/pac-simulado.md` (FR-5) y `docs/ejecucion-compose.md` (FR-8).
+- `docs/` — SRS + PDR (fuente de verdad del alcance) y `docs/flujo-timbrado.md` (FR-2), `docs/flujo-verificacion.md` (FR-3), `docs/flujo-cancelacion.md` (FR-4), `docs/pac-simulado.md` (FR-5) y `docs/ejecucion-compose.md` (FR-8) y `docs/demo.md` (FR-7).
 - `db/` — migraciones Flyway bajo `api/src/main/resources/db/migration/`.
 
 ## Puertas de calidad
