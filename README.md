@@ -15,6 +15,8 @@ Demo: http://localhost:3000 — llena emisor/receptor/concepto/total, timbra con
 
 Si los puertos 3000/8080 están ocupados en tu máquina, publica otros sin tocar el compose: `API_PORT=18080 DEMO_PORT=13000 docker compose up --build`.
 
+Atajo de un comando: `./launch.sh` hace lo mismo por ti, sin flags ni variables: siembra `.env` si falta, valida que Docker y compose existan, elige puertos libres si los default (3000/8080) están ocupados, y levanta el stack en segundo plano esperando a que cada servicio responda; imprime un resumen con la salud de demo, api y db junto a sus URL y puertos. `--foreground` lo deja en primer plano.
+
 Evidencia de la prueba de arranque en frío (clon limpio, build + up, stamp round-trip api+db): `docs/ejecucion-compose.md` (FR-8).
 
 ## Estructura
